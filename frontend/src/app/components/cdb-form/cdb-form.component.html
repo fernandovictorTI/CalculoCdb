@@ -1,0 +1,27 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+  <div class="form-group">
+    <label for="amount" class="form-label">Valor do Investimento</label>
+    <input id="amount" type="text" inputmode="numeric" placeholder="R$ 0,00" class="form-input"
+      [class.is-invalid]="isAmountInvalid" autocomplete="off" formControlName="amount" appCurrencyMask />
+    @if (isAmountInvalid) {
+    <span class="error-message">{{ amountErrorMessage }}</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="months" class="form-label">Quantidade de Meses</label>
+    <input id="months" formControlName="months" type="number" placeholder="12" class="form-input"
+      [class.is-invalid]="isMonthsInvalid" min="2" />
+    @if (isMonthsInvalid) {
+    <span class="error-message">{{ monthsErrorMessage }}</span>
+    }
+  </div>
+
+  <button type="submit" class="btn-primary" [disabled]="form.invalid || form.disabled">
+    @if (!isLoading) {
+    <span>Calcular</span>
+    } @else {
+    <span>Calculando...</span>
+    }
+  </button>
+</form>

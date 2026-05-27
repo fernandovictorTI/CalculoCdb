@@ -1,0 +1,22 @@
+<div class="calculator-container">
+  <div class="calculator-header">
+    <h1 class="calculator-title">Simulador de CDB</h1>
+    <p class="calculator-subtitle">
+      Calcule o retorno do seu investimento em Certificado de Depósito Bancário
+    </p>
+  </div>
+
+  <div class="calculator-content">
+    <app-cdb-error
+      [message]="errorMessage()"
+      (close)="onErrorClose()"
+    ></app-cdb-error>
+
+    <app-cdb-form
+      [isLoading]="isLoading()"
+      (submitEvent)="onFormSubmit($event)"
+    ></app-cdb-form>
+
+    <app-cdb-result [result]="result()"></app-cdb-result>
+  </div>
+</div>

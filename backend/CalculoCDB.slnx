@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CalculoCDB.Api/CalculoCDB.Api.csproj" />
+    <Project Path="src/CalculoCdb.Application/CalculoCDB.Application.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CalculoCDB.Domain.Tests/CalculoCDB.UnitTests.csproj" />
+    <Project Path="tests/CalculoCDB.IntegrationTests/CalculoCDB.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

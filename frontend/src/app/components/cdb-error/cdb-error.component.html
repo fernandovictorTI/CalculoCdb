@@ -1,0 +1,14 @@
+@if (message) {
+  <div class="error-container">
+    <div class="error-content">
+      <span class="error-icon">⚠️</span>
+      <div class="error-text">
+        <p class="error-title">Ocorreu um erro</p>
+        <p class="error-message">{{ message }}</p>
+      </div>
+      <button class="error-close" (click)="onClose()" aria-label="Fechar">
+        ✕
+      </button>
+    </div>
+  </div>
+}

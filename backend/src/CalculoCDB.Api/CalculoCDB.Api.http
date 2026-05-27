@@ -1,0 +1,13 @@
+@CalculoCDB.Api_HostAddress = https://localhost:7253
+
+###
+
+POST {{CalculoCDB.Api_HostAddress}}/api/investments/cdb/calculate
+Content-Type: application/json
+
+{
+  "amount": 10000,
+  "months": 12
+}
+
+###

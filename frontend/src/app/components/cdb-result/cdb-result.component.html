@@ -1,0 +1,38 @@
+@if (result) {
+  <div class="result-card">
+    <h2 class="result-title">Resultado do Investimento</h2>
+
+    <div class="result-grid result-grid--info">
+      <div class="result-item">
+        <span class="result-label">Valor Investido</span>
+        <span class="result-value">{{ formatCurrency(result.investedAmount) }}</span>
+      </div>
+      <div class="result-item">
+        <span class="result-label">Período</span>
+        <span class="result-value">{{ result.months }} meses</span>
+      </div>
+      @for (tax of result.appliedTaxes; track tax.name) {
+        <div class="result-item">
+          <span class="result-label">Alíquota {{ tax.name }}</span>
+          <span class="result-value">{{ tax.rate }}%</span>
+          <span class="result-subtext">{{ formatCurrency(tax.amount) }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="result-divider"></div>
+
+    <div class="result-grid result-grid--main">
+      <div class="result-item result-item--gross">
+        <span class="result-label">Valor Bruto</span>
+        <span class="result-value result-value--gross">{{ formatCurrency(result.grossValue) }}</span>
+        <span class="result-subtext">Lucro bruto: {{ formatCurrency(result.grossProfit) }}</span>
+      </div>
+      <div class="result-item result-item--net">
+        <span class="result-label">Valor Líquido</span>
+        <span class="result-value result-value--net">{{ formatCurrency(result.netValue) }}</span>
+        <span class="result-subtext">Lucro líquido: {{ formatCurrency(result.netProfit) }}</span>
+      </div>
+    </div>
+  </div>
+}
